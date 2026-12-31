@@ -42,6 +42,8 @@
       --muted: #64748B;         /* 次要文字：中灰 */
       --orange: #DD6B20;        /* 暖橘強調色（警告、回程檢查） */
       --orange-light: #FFF3E8;  /* 淺橘底色 */
+      --red: #C53030;           /* 警示紅 */
+      --red-light: #FFF5F5;     /* 警示淺紅底 */
       --green: #2F855A;         /* 推薦綠 */
       --green-light: #F0FFF4;   /* 推薦淺綠底 */
       --radius: 16px;           /* 卡片圓角大小 */
@@ -360,6 +362,22 @@
       background: var(--sea-light);
     }
 
+    /* 行程卡片內的說明／路線示意圖 */
+    .spot-photo {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .photo-caption {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      text-align: center;
+    }
+
     /* 進度條 */
     .progress-head {
       display: flex;
@@ -443,7 +461,7 @@
       color: #334155;
     }
 
-    /* 二選一互動切換按鈕組 */
+    /* 二選一／三選一互動切換按鈕組 */
     .choice-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -454,8 +472,7 @@
       border-radius: 12px;
       margin-bottom: 10px;
     }
-    /* 三種走法切換按鈕組（1/22 晚餐專用） */
-    .choice-switch-3 {
+    .choice-switch.three {
       grid-template-columns: repeat(3, 1fr);
     }
     .choice-btn {
@@ -464,7 +481,7 @@
       color: #475569;
       font-size: 12px;
       font-weight: 700;
-      padding: 10px 8px;
+      padding: 9px 6px;
       border-radius: 9px;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -475,35 +492,7 @@
       box-shadow: 0 2px 6px rgba(43, 108, 176, 0.25);
     }
 
-    /* 小豆島備案景點抽屜內的小卡片樣式 */
-    .backup-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .backup-item:last-child {
-      margin-bottom: 0;
-    }
-    .backup-title {
-      margin: 4px 0 0;
-      font-size: 14px;
-      font-weight: 700;
-      color: #1E293B;
-    }
-    .backup-meta {
-      margin: 4px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .backup-desc {
-      margin: 6px 0 0;
-      font-size: 12.5px;
-      color: #475569;
-    }
-
-    /* 船班時刻表摺疊卡片 */
+    /* 船班時刻表／備案景點 摺疊卡片 */
     .accordion-btn {
       width: 100%;
       background: var(--sea-soft);
@@ -518,9 +507,23 @@
       cursor: pointer;
       text-align: left;
     }
+    .accordion-btn.backup-btn {
+      background: #FFFBEB;
+      color: #92400E;
+    }
     .accordion-body {
       padding: 14px 16px;
       border-top: 1px solid var(--border);
+    }
+    .backup-item {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FAF8F5;
+      margin-bottom: 10px;
+    }
+    .backup-item:last-child {
+      margin-bottom: 0;
     }
     .time-pills {
       display: flex;
@@ -868,6 +871,7 @@
 
     <!-- ================================================================
          分頁 3：1/22（週五・小豆島）(data-tab="d2" -> id="tab-d2")
+         【這裡修改 1/22 小豆島行程、船班、晚餐三選一與備案抽屜】
          ================================================================ -->
     <section id="tab-d2" class="tab-panel hidden">
       <div class="section-header">
@@ -947,6 +951,9 @@
           <div class="map-group">
             <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=ORIX+Rent-a-car+Shodoshima" target="_blank" rel="noopener noreferrer">📍 取車點地圖</a>
           </div>
+          <!-- 1/22 租車資料圖片 -->
+          <img src="image/rentcar.png" alt="小豆島租車資料" class="spot-photo">
+          <div class="photo-caption">小豆島租車資料</div>
         </div>
 
         <div class="card tl-item">
@@ -1009,155 +1016,120 @@
           </div>
         </div>
 
+        <!-- 1/22 晚餐三種走法切換卡片 -->
         <div class="card tl-item">
           <div class="tl-dot orange"></div>
           <div class="card-top">
-            <span class="badge badge-blue">晚餐時段</span>
-            <span class="badge badge-orange">晚餐三選一</span>
+            <h3 class="card-title" style="margin:0;">晚餐與回程安排</h3>
+            <span class="badge badge-orange">三種走法</span>
           </div>
-          <h3 class="card-title" style="margin:0;">晚餐安排（可依當下節奏切換）</h3>
-
-          <!-- 【1/22 晚餐三種走法切換按鈕】 -->
-          <div class="choice-switch choice-switch-3" style="margin-top:10px;">
-            <button type="button" id="btn-d2dinner-1" class="choice-btn active" onclick="setDinnerD2('1')">選項 1：島上季節料理</button>
-            <button type="button" id="btn-d2dinner-2" class="choice-btn" onclick="setDinnerD2('2')">選項 2：草壁備案</button>
-            <button type="button" id="btn-d2dinner-3" class="choice-btn" onclick="setDinnerD2('3')">選項 3：回高松吃</button>
+          <div class="choice-switch three">
+            <button type="button" id="btn-d2din-a" class="choice-btn active" onclick="setMultiChoice('d2din','a')">島上季節料理</button>
+            <button type="button" id="btn-d2din-b" class="choice-btn" onclick="setMultiChoice('d2din','b')">草壁備案</button>
+            <button type="button" id="btn-d2din-c" class="choice-btn" onclick="setMultiChoice('d2din','c')">提早回高松吃</button>
           </div>
-
-          <!-- 選項 1：小豆島當地晚餐（しまおと 或 Yoko） -->
-          <div id="pan-d2dinner-1" class="card-desc">
-            <span class="badge badge-orange" style="margin-bottom:4px;">17:00 以後・建議先預約</span>
-            <div><strong>しまおと 或 Yoko</strong>（季節料理，建議先預約與確認營業日；16:30–17:30 加油還車後用餐，再搭船回高松，渡輪 18:40、末班 20:10）。</div>
+          <div id="pan-d2din-a" class="card-desc">
+            <strong>しまおと 或 Yoko</strong>（建議先預約、確認營業日）。用餐後前往土庄港搭渡輪（18:40，末班 20:10）。
             <div class="map-group">
               <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=しまおと+小豆島" target="_blank" rel="noopener noreferrer">📍 しまおと</a>
               <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Yoko+小豆島" target="_blank" rel="noopener noreferrer">📍 Yoko</a>
             </div>
           </div>
-
-          <!-- 選項 2：草壁本町備案晚餐（Cooking Marcus） -->
-          <div id="pan-d2dinner-2" class="card-desc hidden">
-            <span class="badge badge-blue" style="margin-bottom:4px;">週五晚間 17:30–23:00</span>
-            <div><strong>Cooking Marcus</strong>（草壁本町備案晚餐，適合傍晚仍在草壁本町周邊且想留在島上用餐；建議事先確認座位與營業狀況）。</div>
+          <div id="pan-d2din-b" class="card-desc hidden">
+            <strong>Cooking Marcus</strong>（草壁本町・週五晚間 17:30–23:00）。若傍晚還在草壁周邊想留在島上吃，可作為備案。
             <div class="map-group">
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Cooking+Marcus+小豆島町草壁本町1053-3" target="_blank" rel="noopener noreferrer">📍 Cooking Marcus 地圖</a>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Cooking+Marcus+小豆島" target="_blank" rel="noopener noreferrer">📍 Cooking Marcus</a>
             </div>
           </div>
-
-          <!-- 選項 3：提早還車 → 搭船回高松吃晚餐 -->
-          <div id="pan-d2dinner-3" class="card-desc hidden">
-            <span class="badge badge-green" style="margin-bottom:4px;">選擇多・無末班船壓力</span>
-            <div><strong>提早還車 → 搭船回高松吃晚餐</strong>（提前完成加油與還車，前往土庄港搭船返回高松市區吃晚餐，餐廳選擇多且不用擔心末班船壓力）。</div>
+          <div id="pan-d2din-c" class="card-desc hidden">
+            <strong>提早加油還車 → 搭船回高松吃晚餐</strong>。選擇較多、彈性最高，也能避開趕末班船的壓力。
             <div class="map-group">
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=土庄港" target="_blank" rel="noopener noreferrer">📍 土庄港地圖</a>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=高松市中心+グルメ+レストラン" target="_blank" rel="noopener noreferrer">📍 高松市區美食地圖</a>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=土庄港" target="_blank" rel="noopener noreferrer">📍 土庄港</a>
             </div>
           </div>
         </div>
 
         <div class="card tl-item">
           <div class="tl-dot dark"></div>
-          <span class="badge badge-dark">晚餐後</span>
+          <span class="badge badge-dark">晚餐後／提早</span>
           <h3 class="card-title">土庄港搭船回高松</h3>
-          <p class="card-desc">渡輪 18:40，末班 20:10（若選選項 3 提早回高松用餐則依實際搭船時間調整）</p>
+          <p class="card-desc">渡輪 18:40，末班 20:10</p>
           <div class="map-group">
             <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=土庄港" target="_blank" rel="noopener noreferrer">📍 土庄港地圖</a>
           </div>
         </div>
       </div>
 
-      <!-- =================================================================
-           【1/22 備案景點摺疊抽屜】
-           預設收合（hidden），保持主時間軸清爽；當下需要替換景點時點開即查
-           ================================================================= -->
-      <div class="card" style="padding:0; overflow:hidden;">
-        <button type="button" class="accordion-btn" onclick="toggleAccordion('d2-backup-box', 'd2-backup-arrow')">
+      <!-- 可摺疊：小豆島備案景點抽屜 -->
+      <div class="card" style="padding:0; overflow:hidden; border-color:#FBD38D;">
+        <button type="button" class="accordion-btn backup-btn" onclick="toggleAccordion('d2-backup-box', 'd2-backup-arrow')">
           <span>💡 小豆島備案景點（點擊展開）</span>
           <span id="d2-backup-arrow">▾</span>
         </button>
         <div id="d2-backup-box" class="accordion-body hidden">
-          <p class="card-desc" style="margin-top:0; margin-bottom:12px;">依區域與時段整理，方便當下快速替換或順路停靠：</p>
-
-          <!-- 1. 富丘八幡神社 -->
           <div class="backup-item">
             <div class="card-top">
-              <span class="badge badge-blue">土庄・神社參拜</span>
-              <span class="badge badge-green">24 小時開放</span>
+              <strong>富丘八幡神社</strong>
+              <span class="badge badge-blue">24小時開放</span>
             </div>
-            <h4 class="backup-title">富丘八幡神社</h4>
-            <p class="backup-meta">📍 香川縣小豆郡土庄町淵崎甲2421・營業時間：24 小時開放</p>
-            <p class="backup-desc">土庄周邊順路停留，適合天使之路前後或土庄港附近參拜散步。</p>
+            <p class="card-desc">土庄町淵崎甲2421｜土庄周邊／天使之路前後順路參拜。</p>
             <div class="map-group">
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=富丘八幡神社+香川県小豆郡土庄町淵崎甲2421" target="_blank" rel="noopener noreferrer">📍 開啟 Google 地圖</a>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=富丘八幡神社+小豆島" target="_blank" rel="noopener noreferrer">📍 開啟地圖</a>
             </div>
           </div>
 
-          <!-- 2. Chuzaemon - INOUE Seikōen -->
           <div class="backup-item">
             <div class="card-top">
-              <span class="badge badge-orange">午餐／午茶・伴手禮</span>
-              <span class="badge badge-blue">週三公休</span>
+              <strong>Chuzaemon - INOUE Seikōen</strong>
+              <span class="badge badge-green">10:30–15:00</span>
             </div>
-            <h4 class="backup-title">Chuzaemon - INOUE Seikōen</h4>
-            <p class="backup-meta">📍 香川縣小豆郡小豆島町蒲生甲61-4・營業時間：週一、週二、週四至週日 10:30–15:00</p>
-            <p class="backup-desc">橄欖與柑橘農場，適合白天想逛特色伴手禮、喝飲料或吃輕食時替換。</p>
+            <p class="card-desc">小豆島町蒲生甲61-4（週三公休）｜橄欖與柑橘農場、午餐／午茶與伴手禮。</p>
             <div class="map-group">
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Chuzaemon+INOUE+Seikoen+小豆島町蒲生甲61-4" target="_blank" rel="noopener noreferrer">📍 開啟 Google 地圖</a>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Chuzaemon+INOUE+Seikoen+Shodoshima" target="_blank" rel="noopener noreferrer">📍 開啟地圖</a>
             </div>
           </div>
 
-          <!-- 3. Kagawa Farmers Association's Market -->
           <div class="backup-item">
             <div class="card-top">
-              <span class="badge badge-green">白天順路停靠</span>
-              <span class="badge badge-blue">週一公休</span>
+              <strong>Kagawa Farmers Association's Market</strong>
+              <span class="badge badge-green">08:30–15:30</span>
             </div>
-            <h4 class="backup-title">Kagawa Farmers Association's Market</h4>
-            <p class="backup-meta">📍 香川縣小豆郡小豆島町池田1-6・營業時間：週二至週日 08:30–15:30</p>
-            <p class="backup-desc">位於池田地區的在地農產市集，適合白天想找在地農特產或中途補給時參考。</p>
+            <p class="card-desc">小豆島町池田1-6（週一公休）｜在地農產市集、白天順路停靠。</p>
             <div class="map-group">
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Kagawa+Farmers+Association's+Market+小豆島町池田1-6" target="_blank" rel="noopener noreferrer">📍 開啟 Google 地圖</a>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Kagawa+Farmers+Association+Market+Shodoshima" target="_blank" rel="noopener noreferrer">📍 開啟地圖</a>
             </div>
           </div>
 
-          <!-- 4. 魚伝 -->
           <div class="backup-item">
             <div class="card-top">
-              <span class="badge badge-orange">早午餐／日間覓食（非晚餐）</span>
-              <span class="badge badge-blue">草壁本町</span>
+              <strong>魚伝</strong>
+              <span class="badge badge-orange">週五 07:30–16:00</span>
             </div>
-            <h4 class="backup-title">魚伝</h4>
-            <p class="backup-meta">📍 香川縣小豆郡小豆島町草壁本町465-1・營業時間：週一、週二、週四至週六 07:30–16:00；週三 07:30–12:00；週日 07:30–11:00</p>
-            <p class="backup-desc">營業時間偏早至下午，適合安排在早餐、早午餐或日間覓食，不適合作為晚上用餐。</p>
+            <p class="card-desc">小豆島町草壁本町465-1｜早午餐／日間覓食備案（非晚餐時段）。</p>
             <div class="map-group">
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=魚伝+小豆島町草壁本町465-1" target="_blank" rel="noopener noreferrer">📍 開啟 Google 地圖</a>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=魚伝+小豆島" target="_blank" rel="noopener noreferrer">📍 開啟地圖</a>
             </div>
           </div>
 
-          <!-- 5. Cooking Marcus -->
           <div class="backup-item">
             <div class="card-top">
-              <span class="badge badge-orange">草壁本町午餐／晚餐備案</span>
-              <span class="badge badge-blue">週日公休</span>
+              <strong>Cooking Marcus</strong>
+              <span class="badge badge-orange">週五 11:30–14:00 / 17:30–23:00</span>
             </div>
-            <h4 class="backup-title">Cooking Marcus</h4>
-            <p class="backup-meta">📍 香川縣小豆郡小豆島町草壁本町1053-3 2F・週五營業時間：11:30–14:00、17:30–23:00</p>
-            <p class="backup-desc">位於草壁本町周邊，週五午晚皆有營業，適合想留在小豆島吃午晚餐時備用。</p>
+            <p class="card-desc">小豆島町草壁本町1053-3 2F（週日公休）｜草壁本町午餐／晚餐備案。</p>
             <div class="map-group">
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Cooking+Marcus+小豆島町草壁本町1053-3" target="_blank" rel="noopener noreferrer">📍 開啟 Google 地圖</a>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Cooking+Marcus+小豆島" target="_blank" rel="noopener noreferrer">📍 開啟地圖</a>
             </div>
           </div>
 
-          <!-- 6. Minori Gelato -->
           <div class="backup-item">
             <div class="card-top">
-              <span class="badge badge-green">下午茶／甜點備案</span>
-              <span class="badge badge-blue">週三、週四公休</span>
+              <strong>Minori Gelato</strong>
+              <span class="badge badge-green">12:00–18:00</span>
             </div>
-            <h4 class="backup-title">Minori Gelato</h4>
-            <p class="backup-meta">📍 香川縣小豆郡小豆島町草壁本町1055-2・營業時間：週一、週二、週五至週日 12:00–18:00</p>
-            <p class="backup-desc">草壁本町一帶的義式冰淇淋甜點店，適合木桶醬油工廠或周邊逛完後當作下午茶點心。</p>
+            <p class="card-desc">小豆島町草壁本町1055-2（週三、四公休）｜下午茶義式冰淇淋甜點。</p>
             <div class="map-group">
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Minori+Gelato+小豆島町草壁本町1055-2" target="_blank" rel="noopener noreferrer">📍 開啟 Google 地圖</a>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Minori+Gelato+小豆島" target="_blank" rel="noopener noreferrer">📍 開啟地圖</a>
             </div>
           </div>
         </div>
@@ -1171,42 +1143,122 @@
     </section>
 
     <!-- ================================================================
-         分頁 4：1/23（週六）(data-tab="d3" -> id="tab-d3")
+         分頁 4：1/23（週六・倉敷＋宇多津）(data-tab="d3" -> id="tab-d3")
+         【這裡修改 1/23 跨海倉敷與四國水族館行程與圖片】
          ================================================================ -->
     <section id="tab-d3" class="tab-panel hidden">
       <div class="section-header">
-        <h2 class="section-title">1/23（週六）🛍️</h2>
-        <span class="badge badge-blue">美食・購物</span>
+        <h2 class="section-title">1/23（週六・倉敷＋宇多津）🚆</h2>
+        <span class="badge badge-blue">跨海・水族館</span>
       </div>
 
       <div class="timeline">
+        <!-- 上午：高松 → 茶屋町 → 倉敷 -->
         <div class="card tl-item">
           <div class="tl-dot"></div>
           <div class="card-top">
-            <span class="badge badge-blue">週末 10:00–17:00</span>
-            <span class="badge badge-green">各店時間不同</span>
+            <span class="badge badge-blue">07:48–08:53+</span>
+            <span class="badge badge-orange">轉乘抓緊</span>
           </div>
-          <h3 class="card-title">高松市中央卸売市場</h3>
-          <p class="card-desc">Takamatsu Central Wholesale Market・うみまち商店街</p>
+          <h3 class="card-title">高松 → 茶屋町 → 倉敷</h3>
+          <p class="card-desc">
+            • 07:48 JR Marine Liner 12號（高松站出發）<br>
+            • 08:29 抵達茶屋町站（車程約 41 分）<br>
+            • 08:29–08:53 出站步行至茶屋町駅前<br>
+            • 08:53 下電巴士茶屋町線往倉敷
+          </p>
           <div class="map-group">
-            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=高松市中央卸売市場+うみまち商店街" target="_blank" rel="noopener noreferrer">📍 開啟地圖</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=高松駅" target="_blank" rel="noopener noreferrer">📍 高松站</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=茶屋町駅" target="_blank" rel="noopener noreferrer">📍 茶屋町站</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=倉敷美観地区" target="_blank" rel="noopener noreferrer">📍 倉敷</a>
+          </div>
+          <!-- 茶屋町轉乘公車 & 下車走往倉敷美觀圖片 -->
+          <img src="image/IMG_9183.jpeg" alt="茶屋町轉乘公車" class="spot-photo">
+          <div class="photo-caption">茶屋町轉乘公車路線</div>
+
+          <img src="image/IMG_9184.jpeg" alt="71號公車下車後走到倉敷美觀" class="spot-photo">
+          <div class="photo-caption">71號公車下車後走往倉敷美觀</div>
+        </div>
+
+        <!-- 倉敷美食與體驗 -->
+        <div class="card tl-item">
+          <div class="tl-dot green"></div>
+          <div class="card-top">
+            <span class="badge badge-blue">上午・倉敷</span>
+            <span class="badge badge-green">體驗 ¥1,000/人</span>
+          </div>
+          <h3 class="card-title">倉敷美食＆手烤餅乾體驗</h3>
+          <p class="card-desc">
+            • <strong>梅之木味噌豬排</strong>（午餐／早午備案）<br>
+            • <strong>Kurashiki Aizen</strong>（逛街／選物）<br>
+            • <strong>むらすゞめ手焼き体験 - 橘香堂</strong>（烤餅乾活動，1,000 日圓/人）<br>
+            • <strong>茶屋大橋霜淇淋店</strong>（散步甜點）
+          </p>
+          <div class="map-group">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=梅の木+倉敷+味噌カツ" target="_blank" rel="noopener noreferrer">📍 梅之木味噌豬排</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Kurashiki+Aizen" target="_blank" rel="noopener noreferrer">📍 Kurashiki Aizen</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=橘香堂+むらすゞめ+手焼き体験" target="_blank" rel="noopener noreferrer">📍 橘香堂手烤</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=茶屋大橋+ソフトクリーム+倉敷" target="_blank" rel="noopener noreferrer">📍 茶屋大橋霜淇淋</a>
+          </div>
+          <!-- 倉敷美觀示意圖 -->
+          <img src="image/0123_1.png" alt="倉敷美觀示意圖" class="spot-photo">
+          <div class="photo-caption">倉敷美觀地區示意圖</div>
+        </div>
+
+        <!-- 下午：倉敷 → 茶屋町 → 坂出 → 宇多津 -->
+        <div class="card tl-item">
+          <div class="tl-dot"></div>
+          <span class="badge badge-blue">13:15–14:46</span>
+          <h3 class="card-title">倉敷 → 茶屋町 → 坂出 → 宇多津</h3>
+          <p class="card-desc">
+            • 13:15–13:47 下電巴士（倉敷站 → 茶屋町站）<br>
+            • 13:55–14:19 JR Marine Liner 35號（茶屋町 → 坂出）<br>
+            • 14:19–14:30 坂出站轉乘<br>
+            • 14:30–14:34 JR 快速 Sunport 南風接駁號（坂出 → 宇多津）<br>
+            • 14:34–14:46 步行至四國水族館
+          </p>
+          <div class="map-group">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=坂出駅" target="_blank" rel="noopener noreferrer">📍 坂出站</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=宇多津駅" target="_blank" rel="noopener noreferrer">📍 宇多津站</a>
           </div>
         </div>
 
+        <!-- 宇多津四國水族館 -->
         <div class="card tl-item">
-          <div class="tl-dot"></div>
-          <span class="badge badge-blue">逛街採買</span>
-          <h3 class="card-title">AEON MALL 高松</h3>
-          <p class="card-desc">イオンモール高松</p>
+          <div class="tl-dot orange"></div>
+          <div class="card-top">
+            <span class="badge badge-blue">14:46 起</span>
+            <span class="badge badge-orange">最晚入館 17:30</span>
+          </div>
+          <h3 class="card-title">宇多津四國水族館</h3>
+          <p class="card-desc">營業時間 09:00–18:00，最後入館 17:30。</p>
           <div class="map-group">
-            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=イオンモール高松" target="_blank" rel="noopener noreferrer">📍 開啟地圖</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=四国水族館" target="_blank" rel="noopener noreferrer">📍 四國水族館地圖</a>
+          </div>
+          <!-- 宇多津到水族館示意圖 -->
+          <img src="image/0123_2.jpg" alt="宇多津到水族館示意圖" class="spot-photo">
+          <div class="photo-caption">宇多津站步行至四國水族館路線</div>
+        </div>
+
+        <!-- 晚餐與採買 -->
+        <div class="card tl-item">
+          <div class="tl-dot dark"></div>
+          <span class="badge badge-dark">傍晚・宇多津</span>
+          <h3 class="card-title">晚餐＆超市採買</h3>
+          <p class="card-desc">
+            • <strong>活魚炎舞瀬戸パーク 宇多津店</strong>（晚餐）<br>
+            • <strong>新鮮市場きむら 宇多津店</strong>（生鮮／伴手禮補貨）
+          </p>
+          <div class="map-group">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=活魚炎舞瀬戸パーク+宇多津店" target="_blank" rel="noopener noreferrer">📍 活魚炎舞瀬戸パーク</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=新鮮市場きむら+宇多津店" target="_blank" rel="noopener noreferrer">📍 新鮮市場きむら</a>
           </div>
         </div>
       </div>
 
       <div class="card">
         <label class="memo-label" for="memo-d3">📝 本日隨手備忘錄</label>
-        <textarea id="memo-d3" class="memo-input" placeholder="市場想吃的店家、AEON 採買清單..."></textarea>
+        <textarea id="memo-d3" class="memo-input" placeholder="橘香堂預約時間、IC 卡餘額、採買清單..."></textarea>
         <div class="memo-hint">自動儲存</div>
       </div>
     </section>
@@ -1260,7 +1312,7 @@
 
     <!-- ================================================================
          分頁 6：1/25（週一・回程）(data-tab="d5" -> id="tab-d5")
-         【已定案：移除二選一，所有卡片直接顯示】
+         【這裡修改 1/25 最終定案回程行程】
          ================================================================ -->
     <section id="tab-d5" class="tab-panel hidden">
       <div class="section-header">
@@ -1290,23 +1342,20 @@
         <div id="return-list" class="check-grid"></div>
       </div>
 
-      <!-- 最終定案回程時間軸（直接顯示，無隱藏開關） -->
       <div class="timeline">
         <div class="card card-recommend tl-item">
           <div class="tl-dot green"></div>
           <div class="card-top">
             <span class="badge badge-blue">早上</span>
-            <span class="badge badge-green">退房後免趕時間</span>
           </div>
           <h3 class="card-title">飯店附近或超商簡單吃早餐</h3>
-          <p class="card-desc">退房後於飯店附近或超商簡單解決早餐，時間充裕。</p>
+          <p class="card-desc">退房後於飯店附近或超商簡單吃早餐，免趕時間。</p>
         </div>
 
         <div class="card tl-item">
           <div class="tl-dot"></div>
           <div class="card-top">
             <span class="badge badge-blue">09:48</span>
-            <span class="badge badge-green">票價 1,300 日圓</span>
           </div>
           <h3 class="card-title">兵庫町（リーガホテル前）搭機場巴士</h3>
           <p class="card-desc">10:26 抵達高松機場</p>
@@ -1457,7 +1506,6 @@
     const VALID_TABS = ['prep', 'd1', 'd2', 'd3', 'd4', 'd5'];
 
     function switchTab(tabId) {
-      // 防呆：如果存到的舊分頁名稱不存在，自動退回 'prep'
       if (!VALID_TABS.includes(tabId)) {
         tabId = 'prep';
       }
@@ -1554,7 +1602,7 @@
       }
     }
 
-    // 🔀 4. 二選一互動卡片切換（自動記憶選擇；1/25 已定案故已移除 d5）
+    // 🔀 4. 二選一互動卡片切換（自動記憶選擇）
     const CHOICE_MAP = {
       d1hotel:  { aBtn: 'btn-d1hotel-a',  bBtn: 'btn-d1hotel-b',  aPan: 'pan-d1hotel-a',  bPan: 'pan-d1hotel-b',  aVal: 'a', bVal: 'b' },
       d1dinner: { aBtn: 'btn-d1dinner-a', bBtn: 'btn-d1dinner-b', aPan: 'pan-d1dinner-a', bPan: 'pan-d1dinner-b', aVal: 'a', bVal: 'b' },
@@ -1579,17 +1627,20 @@
       safeSet('trip_choice_' + group, isA ? cfg.aVal : cfg.bVal);
     }
 
-    // 🍽️ 4-2. 1/22 晚餐三種走法切換（'1' 島上季節料理 / '2' 草壁備案 / '3' 提早還車回高松吃）
-    function setDinnerD2(optionNum) {
-      const valid = ['1', '2', '3'].includes(optionNum) ? optionNum : '1';
-      ['1', '2', '3'].forEach(function (num) {
-        const btn = document.getElementById('btn-d2dinner-' + num);
-        const pan = document.getElementById('pan-d2dinner-' + num);
-        const active = num === valid;
-        if (btn) btn.classList.toggle('active', active);
-        if (pan) pan.classList.toggle('hidden', !active);
+    // 🔀 4b. 三選一互動卡片切換（1/22 晚餐用）
+    function setMultiChoice(group, val) {
+      const options = ['a', 'b', 'c'];
+      if (!options.includes(val)) val = 'a';
+
+      options.forEach(function (opt) {
+        const btn = document.getElementById('btn-' + group + '-' + opt);
+        const pan = document.getElementById('pan-' + group + '-' + opt);
+        const isActive = opt === val;
+        if (btn) btn.classList.toggle('active', isActive);
+        if (pan) pan.classList.toggle('hidden', !isActive);
       });
-      safeSet('trip_d2_dinner', valid);
+
+      safeSet('trip_choice_' + group, val);
     }
 
     // ⛴️ 5. 摺疊卡片展開／收合
@@ -1660,12 +1711,11 @@
       renderChecklist('return', RETURN_ITEMS, 'return-list', true);
       initMemos();
 
-      // 還原上次選過的二選一方案
+      // 還原上次選過的切換方案
       setChoice('d1hotel', safeGet('trip_choice_d1hotel', 'a'));
       setChoice('d1dinner', safeGet('trip_choice_d1dinner', 'a'));
       setChoice('ferry', safeGet('trip_choice_ferry', 'go'));
-      // 還原 1/22 晚餐三種走法選擇
-      setDinnerD2(safeGet('trip_d2_dinner', '1'));
+      setMultiChoice('d2din', safeGet('trip_choice_d2din', 'a'));
 
       // 還原 PWA 提示條關閉狀態
       if (safeGet('trip_pwa_dismissed', '0') === '1') {
