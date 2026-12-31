@@ -362,19 +362,77 @@
       background: var(--sea-light);
     }
 
-    /* 行程卡片內的說明／路線示意圖 */
+    /* 【可摺疊圖片區塊 <details>】預設收合，點開才載入/顯示 */
+    .photo-fold {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .photo-fold summary {
+      list-style: none;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sea-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .photo-fold summary::-webkit-details-marker {
+      display: none;
+    }
+    .photo-fold summary::after {
+      content: "▾";
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .photo-fold[open] summary::after {
+      content: "▴";
+    }
+    .photo-fold-body {
+      padding: 0 10px 10px;
+    }
     .spot-photo {
       width: 100%;
       height: auto;
-      border-radius: 12px;
-      margin-top: 10px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       display: block;
+      cursor: zoom-in;
     }
     .photo-caption {
       font-size: 11px;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 5px;
+      text-align: center;
+    }
+
+    /* 全螢幕看圖 Lightbox */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.88);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+    .lightbox-cap {
+      color: #E2E8F0;
+      font-size: 12px;
+      margin-top: 10px;
       text-align: center;
     }
 
@@ -951,9 +1009,14 @@
           <div class="map-group">
             <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=ORIX+Rent-a-car+Shodoshima" target="_blank" rel="noopener noreferrer">📍 取車點地圖</a>
           </div>
-          <!-- 1/22 租車資料圖片 -->
-          <img src="image/rentcar.png" alt="小豆島租車資料" class="spot-photo">
-          <div class="photo-caption">小豆島租車資料</div>
+          <!-- 1/22 租車資料圖片（預設收合） -->
+          <details class="photo-fold">
+            <summary>🖼️ 租車資料圖（點擊展開，再點圖片可放大）</summary>
+            <div class="photo-fold-body">
+              <img src="image/rentcar.png" alt="小豆島租車資料" class="spot-photo" onclick="openLightbox(this.src, '小豆島租車資料')">
+              <div class="photo-caption">小豆島租車資料</div>
+            </div>
+          </details>
         </div>
 
         <div class="card tl-item">
@@ -1144,7 +1207,7 @@
 
     <!-- ================================================================
          分頁 4：1/23（週六・倉敷＋宇多津）(data-tab="d3" -> id="tab-d3")
-         【這裡修改 1/23 跨海倉敷與四國水族館行程與圖片】
+         【這裡修改 1/23 跨海倉敷與四國水族館行程與可摺疊圖片】
          ================================================================ -->
     <section id="tab-d3" class="tab-panel hidden">
       <div class="section-header">
@@ -1172,12 +1235,21 @@
             <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=茶屋町駅" target="_blank" rel="noopener noreferrer">📍 茶屋町站</a>
             <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=倉敷美観地区" target="_blank" rel="noopener noreferrer">📍 倉敷</a>
           </div>
-          <!-- 茶屋町轉乘公車 & 下車走往倉敷美觀圖片 -->
-          <img src="image/IMG_9183.jpeg" alt="茶屋町轉乘公車" class="spot-photo">
-          <div class="photo-caption">茶屋町轉乘公車路線</div>
-
-          <img src="image/IMG_9184.jpeg" alt="71號公車下車後走到倉敷美觀" class="spot-photo">
-          <div class="photo-caption">71號公車下車後走往倉敷美觀</div>
+          <!-- 茶屋町轉乘公車 & 下車走往倉敷美觀圖片（預設收合） -->
+          <details class="photo-fold">
+            <summary>🖼️ 茶屋町轉乘公車路線圖（點擊展開）</summary>
+            <div class="photo-fold-body">
+              <img src="image/IMG_9183.jpeg" alt="茶屋町轉乘公車" class="spot-photo" onclick="openLightbox(this.src, '茶屋町轉乘公車路線')">
+              <div class="photo-caption">茶屋町轉乘公車路線</div>
+            </div>
+          </details>
+          <details class="photo-fold">
+            <summary>🖼️ 71號公車下車後走往倉敷美觀（點擊展開）</summary>
+            <div class="photo-fold-body">
+              <img src="image/IMG_9184.jpeg" alt="71號公車下車後走到倉敷美觀" class="spot-photo" onclick="openLightbox(this.src, '71號公車下車後走往倉敷美觀')">
+              <div class="photo-caption">71號公車下車後走往倉敷美觀</div>
+            </div>
+          </details>
         </div>
 
         <!-- 倉敷美食與體驗 -->
@@ -1185,7 +1257,6 @@
           <div class="tl-dot green"></div>
           <div class="card-top">
             <span class="badge badge-blue">上午・倉敷</span>
-            
           </div>
           <h3 class="card-title">倉敷美食＆手烤餅乾體驗</h3>
           <p class="card-desc">
@@ -1200,9 +1271,14 @@
             <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=橘香堂+むらすゞめ+手焼き体験" target="_blank" rel="noopener noreferrer">📍 橘香堂手烤</a>
             <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=茶屋大橋+ソフトクリーム+倉敷" target="_blank" rel="noopener noreferrer">📍 茶屋大橋霜淇淋</a>
           </div>
-          <!-- 倉敷美觀示意圖 -->
-          <img src="image/0123_1.png" alt="倉敷美觀示意圖" class="spot-photo">
-          <div class="photo-caption">倉敷美觀地區示意圖</div>
+          <!-- 倉敷美觀示意圖（預設收合） -->
+          <details class="photo-fold">
+            <summary>🖼️ 倉敷美觀地區示意圖（點擊展開）</summary>
+            <div class="photo-fold-body">
+              <img src="image/0123_1.png" alt="倉敷美觀示意圖" class="spot-photo" onclick="openLightbox(this.src, '倉敷美觀地區示意圖')">
+              <div class="photo-caption">倉敷美觀地區示意圖</div>
+            </div>
+          </details>
         </div>
 
         <!-- 下午：倉敷 → 茶屋町 → 坂出 → 宇多津 -->
@@ -1221,9 +1297,14 @@
             <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=坂出駅" target="_blank" rel="noopener noreferrer">📍 坂出站</a>
             <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=宇多津駅" target="_blank" rel="noopener noreferrer">📍 宇多津站</a>
           </div>
-          <!-- JR瀨戶大橋線時刻表 -->
-          <img src="image/MarineLinertime.png" alt="JR瀨戶大橋線時刻表" class="spot-photo">
-          <div class="photo-caption">JR瀨戶大橋線時刻表</div>
+          <!-- JR瀨戶大橋線時刻表（預設收合） -->
+          <details class="photo-fold">
+            <summary>🖼️ JR 瀨戶大橋線時刻表（點擊展開）</summary>
+            <div class="photo-fold-body">
+              <img src="image/MarineLinertime.png" alt="JR瀨戶大橋線時刻表" class="spot-photo" onclick="openLightbox(this.src, 'JR瀨戶大橋線時刻表')">
+              <div class="photo-caption">JR瀨戶大橋線時刻表</div>
+            </div>
+          </details>
         </div>
 
         <!-- 宇多津四國水族館 -->
@@ -1238,9 +1319,14 @@
           <div class="map-group">
             <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=四国水族館" target="_blank" rel="noopener noreferrer">📍 四國水族館地圖</a>
           </div>
-          <!-- 宇多津到水族館示意圖 -->
-          <img src="image/0123_2.jpg" alt="宇多津到水族館示意圖" class="spot-photo">
-          <div class="photo-caption">宇多津站步行至四國水族館路線</div>
+          <!-- 宇多津到水族館示意圖（預設收合） -->
+          <details class="photo-fold">
+            <summary>🖼️ 宇多津站步行至四國水族館路線（點擊展開）</summary>
+            <div class="photo-fold-body">
+              <img src="image/0123_2.jpg" alt="宇多津到水族館示意圖" class="spot-photo" onclick="openLightbox(this.src, '宇多津站步行至四國水族館路線')">
+              <div class="photo-caption">宇多津站步行至四國水族館路線</div>
+            </div>
+          </details>
         </div>
 
         <!-- 晚餐與採買 -->
@@ -1392,6 +1478,13 @@
     </section>
 
   </main>
+
+  <!-- 全螢幕看圖 Lightbox（點開摺疊圖片後，再點圖片可放大） -->
+  <div id="lightbox" class="lightbox-backdrop hidden" onclick="closeLightbox()">
+    <img id="lightbox-img" class="lightbox-img" src="" alt="" onclick="event.stopPropagation()">
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+    <button type="button" class="btn-primary" style="max-width:140px; margin-top:14px;" onclick="closeLightbox()">關閉</button>
+  </div>
 
   <!-- 彈跳視窗 1：「加到手機主畫面」教學 -->
   <div id="install-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeInstallModal()">
@@ -1654,6 +1747,22 @@
       const willOpen = body.classList.contains('hidden');
       body.classList.toggle('hidden', !willOpen);
       if (arrow) arrow.textContent = willOpen ? '▴' : '▾';
+    }
+
+    // 🖼️ 5b. 全螢幕看圖 Lightbox
+    function openLightbox(src, caption) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      const cap = document.getElementById('lightbox-cap');
+      if (!lb || !img) return;
+      img.src = src;
+      img.alt = caption || '';
+      if (cap) cap.textContent = caption || '';
+      lb.classList.remove('hidden');
+    }
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      if (lb) lb.classList.add('hidden');
     }
 
     // 📝 6. 隨手備忘錄自動儲存
